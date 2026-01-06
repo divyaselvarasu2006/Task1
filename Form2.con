@@ -1,0 +1,13 @@
+const express = require("express");
+const app = express();
+
+app.get("/api/users", (req, res) => {
+    res.json([
+        { id: 1, name: "Divya" },
+        { id: 2, name: "Alex" }
+    ]);
+});
+
+app.listen(3000, () => {
+    console.log("API running");
+});
