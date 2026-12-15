@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>AVENGERS | JARVIS SYSTEM</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #020609;
+    color: #00eaff;
+    font-family: Consolas, monospace;
+    overflow: hidden;
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+.main {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.top {
+    position: absolute;
+    top: 35px;
+    letter-spacing: 5px;
+    font-size: 14px;
+    color: #00eaff;
+}
+
+h1 {
+    font-size: clamp(48px, 10vw, 100px);
+    color: white;
+    letter-spacing: 15px;
+    text-shadow: 0 0 15px #00eaff,
+                 0 0 35px #0077ff;
+    animation: glow 2s infinite alternate;
+}
+
+.subtitle {
+    font-size: 18px;
+    letter-spacing: 8px;
+    color: #00eaff;
+    margin-top: 20px;
+}
+
+.hero {
+    margin-top: 55px;
+    font-size: 25px;
+    color: #fff;
+    letter-spacing: 5px;
+    animation: slide 12s infinite;
+    text-shadow: 0 0 15px #00aaff;
+}
+
+.status {
+    position: absolute;
+    bottom: 45px;
+    font-size: 13px;
+    color: #00ff99;
+    letter-spacing: 3px;
+}
+
+@keyframes glow {
+    from { opacity: 0.6; }
+    to { opacity: 1; }
+}
+
+@keyframes slide {
+    0% { opacity: 0; transform: translateX(100px); }
+    10% { opacity: 1; }
+    40% { opacity: 1; transform: translateX(0); }
+    60% { opacity: 0; }
+    100% { opacity: 0; transform: translateX(-100px); }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="main">
+
+<div class="top">
+STARK INDUSTRIES // SYSTEM ONLINE
+</div>
+
+<h1>AVENGERS</h1>
+
+<div class="subtitle">
+INITIATIVE ACTIVATED
+</div>
+
+<div class="hero" id="hero">
+IRON MAN
+</div>
+
+<div class="status">
+J.A.R.V.I.S SYSTEM // SCANNING...
+</div>
+
+</div>
+
+<script>
+
+// MATRIX CODE EFFECT
+
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const letters = "01 AVENGERS JARVIS STARK SYSTEM";
+const fontSize = 16;
+let columns = Math.floor(canvas.width / fontSize);
+let drops = Array(columns).fill(1);
+
+function draw() {
+
+    ctx.fillStyle = "rgba(0, 6, 12, 0.08)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#00d9ff";
+    ctx.font = fontSize + "px Consolas";
+
+    for (let i = 0; i < drops.length; i++) {
+
+        let text = letters[
+            Math.floor(Math.random() * letters.length)
+        ];
+
+        ctx.fillText(
+            text,
+            i * fontSize,
+            drops[i] * fontSize
+        );
+
+        if (drops[i] * fontSize > canvas.height &&
+            Math.random() > 0.975) {
+            drops[i] = 0;
+        }
+
+        drops[i]++;
+    }
+}
+
+setInterval(draw, 40);
+
+// AVENGERS CHARACTER SLIDES
+
+const heroes = [
+    "IRON MAN",
+    "CAPTAIN AMERICA",
+    "THOR",
+    "HULK",
+    "BLACK WIDOW",
+    "HAWKEYE",
+    "AVENGERS ASSEMBLE"
+];
+
+let index = 0;
+
+function changeHero() {
+    document.getElementById("hero").innerText =
+        heroes[index];
+
+    index = (index + 1) % heroes.length;
+}
+
+changeHero();
+setInterval(changeHero, 3000);
+
+// RESIZE SCREEN
+
+window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    columns = Math.floor(canvas.width / fontSize);
+    drops = Array(columns).fill(1);
+});
+
+</script>
+
+</body>
+</html>
